@@ -25,20 +25,21 @@
   --muted: #8d97a8;
   --accent: #5b8cff;
 
-  --p0: #ef4d5c; --p0d: #b8283a; --p0l: #ff9098; --p0r: 239, 77, 92;
-  --p1: #22bd76; --p1d: #0e7d4a; --p1l: #6ee6ab; --p1r: 34, 189, 118;
-  --p2: #f2b21c; --p2d: #b97c06; --p2l: #ffd873; --p2r: 242, 178, 28;
-  --p3: #3f7bfb; --p3d: #1d4fc4; --p3l: #8fb0ff; --p3r: 63, 123, 251;
+  --p0: #189ae9; --p0d: #0b6cb0; --p0l: #74c8f7; --p0r: 24, 154, 233;
+  --p1: #f4d308; --p1d: #b39500; --p1l: #ffec8a; --p1r: 244, 211, 8;
+  --p2: #059747; --p2d: #036a33; --p2l: #57d18d; --p2r: 5, 151, 71;
+  --p3: #e6171e; --p3d: #a80f15; --p3l: #ff7b7f; --p3r: 230, 23, 30;
 
-  --board: #e8decb;
-  --track: #fffdf8;
-  --track-line: #ded1b8;
-  --tray: #fffdf9;
+  --board: #ffffff;
+  --track: #ffffff;
+  --track-line: #d2d8df;
+  --tray: #ffffff;
 
   --bs: 340px;
-  --pad: 6px;
+  --pad: 8px;
+  --band: 56px;
   --cell: calc(var(--bs) / 15);
-  --dice: clamp(40px, calc(var(--bs) * .135), 64px);
+  --dice: 46px;
 }
 
 * { box-sizing: border-box; }
@@ -206,51 +207,53 @@ body.playing .topbar { display: none; }
 .pod.out { opacity: .38; }
 .pod.off { opacity: .3; }
 
+
 /* board */
 .board-wrap { position: relative; width: calc(var(--bs) + var(--pad) * 2); flex: none; }
 .board-frame {
-  position: relative; padding: var(--pad); border-radius: 20px;
-  background: linear-gradient(180deg, #232a36, #141920);
-  box-shadow: 0 0 0 1px #2b3341, 0 26px 60px rgba(0, 0, 0, .55), 0 0 46px -12px var(--glow, transparent);
-  transition: box-shadow .45s ease;
+  position: relative; padding: var(--band) var(--pad); border-radius: 14px;
+  background: linear-gradient(180deg, #2b323f, #161b23);
+  box-shadow: 0 0 0 1px #39424f, 0 22px 54px rgba(0, 0, 0, .55), 0 0 44px -16px var(--glow, transparent);
+  transition: box-shadow .4s ease;
 }
 .board {
   position: relative; width: var(--bs); height: var(--bs); direction: ltr;
-  border-radius: 14px; overflow: hidden; background: var(--board);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .5), inset 0 0 0 1px rgba(0, 0, 0, .12);
+  border-radius: 8px; overflow: hidden; background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .16);
   touch-action: manipulation;
 }
 .yards, .center-layer, .cells, .tokens { position: absolute; inset: 0; }
 .cells { display: grid; grid-template-columns: repeat(15, 1fr); grid-template-rows: repeat(15, 1fr); }
 .cell { position: relative; }
 
+/* home bases */
 .yard {
-  position: absolute; width: 40%; height: 40%; border-radius: 15%;
-  background: linear-gradient(150deg, var(--pcl), var(--pc) 52%, var(--pcd));
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .38), inset 0 -8px 18px rgba(0, 0, 0, .16), 0 1px 0 rgba(255, 255, 255, .35);
-  transition: filter .35s ease, opacity .35s ease;
+  position: absolute; width: 40%; height: 40%; border-radius: 5%;
+  background: var(--pc);
+  transition: filter .3s ease, opacity .3s ease;
 }
 .yard.y0 { left: 0; top: 0; }
 .yard.y1 { right: 0; top: 0; }
 .yard.y2 { right: 0; bottom: 0; }
 .yard.y3 { left: 0; bottom: 0; }
 .yard .tray {
-  position: absolute; inset: 13%; border-radius: 18%;
-  background: linear-gradient(180deg, #ffffff, var(--tray));
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .12), 0 1px 0 rgba(255, 255, 255, .5);
+  position: absolute; inset: 9%; border-radius: 9%; background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
+  transition: box-shadow .35s ease;
 }
 .yard .slot {
-  position: absolute; width: 23%; height: 23%; border-radius: 50%; transform: translate(-50%, -50%);
-  background: rgba(var(--pcr), .13);
-  box-shadow: inset 0 0 0 2px rgba(var(--pcr), .34), inset 0 2px 4px rgba(0, 0, 0, .07);
+  position: absolute; width: 21%; height: 21%; border-radius: 50%; transform: translate(-50%, -50%);
+  background: var(--pc);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .12), inset 0 2px 4px rgba(255, 255, 255, .32), 0 0 0 1.5px rgba(0, 0, 0, .07);
 }
 .yard .slot.s0 { left: 25%; top: 25%; }
 .yard .slot.s1 { left: 75%; top: 25%; }
 .yard .slot.s2 { left: 25%; top: 75%; }
 .yard .slot.s3 { left: 75%; top: 75%; }
-.board.off0 .yard.y0, .board.off1 .yard.y1, .board.off2 .yard.y2, .board.off3 .yard.y3 { opacity: .34; filter: grayscale(.5); }
-.yard.active { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .75), inset 0 -8px 18px rgba(0, 0, 0, .16), 0 0 0 3px rgba(255, 255, 255, .35), 0 0 26px rgba(255, 255, 255, .22); }
+.board.off0 .yard.y0, .board.off1 .yard.y1, .board.off2 .yard.y2, .board.off3 .yard.y3 { opacity: .3; filter: grayscale(.7); }
+.yard.active .tray { box-shadow: inset 0 0 0 2px rgba(var(--pcr), .85), inset 0 0 16px rgba(var(--pcr), .38); }
 
+/* centre */
 .center-layer { pointer-events: none; }
 .center-box { position: absolute; left: 40%; top: 40%; width: 20%; height: 20%; }
 .center-box i { position: absolute; inset: 0; display: block; }
@@ -259,29 +262,38 @@ body.playing .topbar { display: none; }
 .center-box .t2 { background: var(--p2); clip-path: polygon(100% 0, 100% 100%, 50% 50%); }
 .center-box .t3 { background: var(--p3); clip-path: polygon(100% 100%, 0 100%, 50% 50%); }
 .center-box .star {
-  position: absolute; left: 50%; top: 50%; width: 16%; height: 16%; transform: translate(-50%, -50%);
-  background: rgba(255, 255, 255, .95); border-radius: 50%;
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, .1), 0 1px 3px rgba(0, 0, 0, .35);
+  position: absolute; left: 50%; top: 50%; width: 9%; height: 9%;
+  transform: translate(-50%, -50%) rotate(45deg); background: rgba(255, 255, 255, .92);
 }
 
-.cell.track { background: var(--track); box-shadow: inset 0 0 0 1px var(--track-line); }
-.cell.track.safe { background: linear-gradient(160deg, #fffdf8, #f6efe2); }
-.cell.track.safe::after {
+/* track cells */
+.cell.track { background: #fff; box-shadow: inset 0 0 0 1px var(--track-line); }
+.cell.safe::before {
   content: "\2605"; position: absolute; inset: 0; display: grid; place-items: center;
-  font-size: calc(var(--cell) * .5); color: #b6a88c; line-height: 1;
+  font-size: calc(var(--cell) * .58); line-height: 1; color: #aeb8c3;
 }
-.cell.track.start { background: var(--pc); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12), inset 0 2px 6px rgba(255, 255, 255, .3); }
-.cell.track.start::after { color: rgba(255, 255, 255, .85); text-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
-.cell.homecol { background: linear-gradient(180deg, var(--pcl), var(--pc)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.cell.start { background: var(--pc); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+.cell.start::before { content: none; }
+.cell.homecol { background: var(--pc); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .42); }
 .cell.fin {
-  background: rgba(255, 255, 255, .92);
-  box-shadow: inset 0 0 0 2px rgba(var(--pcr), .5), 0 1px 3px rgba(0, 0, 0, .18);
-  border-radius: 50%; transform: scale(.7);
+  background: rgba(255, 255, 255, .95); border-radius: 50%; transform: scale(.6);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .5);
 }
-.cell.p0 { --pc: var(--p0); --pcl: var(--p0l); --pcr: var(--p0r); }
-.cell.p1 { --pc: var(--p1); --pcl: var(--p1l); --pcr: var(--p1r); }
-.cell.p2 { --pc: var(--p2); --pcl: var(--p2l); --pcr: var(--p2r); }
-.cell.p3 { --pc: var(--p3); --pcl: var(--p3l); --pcr: var(--p3r); }
+.cell.entry::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: calc(var(--cell) * .5); height: calc(var(--cell) * .5);
+  margin: calc(var(--cell) * -.25) 0 0 calc(var(--cell) * -.25);
+  background: var(--pc);
+  clip-path: polygon(18% 4%, 96% 50%, 18% 96%, 40% 50%);
+  transform: rotate(0deg);
+}
+.cell.entry.d1::after { transform: rotate(90deg); }
+.cell.entry.d2::after { transform: rotate(180deg); }
+.cell.entry.d3::after { transform: rotate(270deg); }
+.cell.p0 { --pc: var(--p0); --pcl: var(--p0l); --pcd: var(--p0d); --pcr: var(--p0r); }
+.cell.p1 { --pc: var(--p1); --pcl: var(--p1l); --pcd: var(--p1d); --pcr: var(--p1r); }
+.cell.p2 { --pc: var(--p2); --pcl: var(--p2l); --pcd: var(--p2d); --pcr: var(--p2r); }
+.cell.p3 { --pc: var(--p3); --pcl: var(--p3l); --pcd: var(--p3d); --pcr: var(--p3r); }
 
 /* tokens */
 .tokens { pointer-events: none; }
@@ -293,16 +305,19 @@ body.playing .topbar { display: none; }
 .tk.movable { pointer-events: auto; cursor: pointer; z-index: 6; }
 .tk-body {
   position: relative; width: 84%; height: 84%; border-radius: 50%;
-  background: radial-gradient(circle at 34% 26%, var(--pcl) 0%, var(--pc) 46%, var(--pcd) 100%);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, .42), 0 0 0 1.5px rgba(255, 255, 255, .92), inset 0 -2px 5px rgba(0, 0, 0, .28);
+  background: radial-gradient(circle at 34% 26%, var(--pcl) 0%, var(--pc) 54%, var(--pcd) 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .4), 0 0 0 1.5px #fff, inset 0 -2px 4px rgba(0, 0, 0, .18);
   transform: scale(var(--sc, 1));
   transition: transform .18s cubic-bezier(.3, .8, .3, 1.2), box-shadow .18s ease;
 }
 .tk-body::after {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 34%; height: 34%; transform: translate(-50%, -50%);
-  border-radius: 50%; background: rgba(255, 255, 255, .55); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .18);
+  content: ""; position: absolute; left: 21%; top: 15%; width: 30%; height: 22%;
+  border-radius: 50%; background: rgba(255, 255, 255, .42); filter: blur(.4px);
 }
-.tk.movable .tk-body { box-shadow: 0 3px 8px rgba(0, 0, 0, .5), 0 0 0 2.5px #fff, 0 0 0 5px rgba(255, 255, 255, .22); animation: tk-bob 1.3s ease-in-out infinite; }
+.tk.movable .tk-body {
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .45), 0 0 0 2px #fff, 0 0 0 4px rgba(var(--pcr), .5), 0 0 14px rgba(var(--pcr), .85);
+  animation: tk-bob 1.2s ease-in-out infinite;
+}
 @keyframes tk-bob {
   0%, 100% { transform: scale(var(--sc, 1)) translateY(0); }
   50% { transform: scale(var(--sc, 1)) translateY(-14%); }
@@ -310,61 +325,100 @@ body.playing .topbar { display: none; }
 .tk.flying { z-index: 9; }
 .tk-badge {
   position: absolute; z-index: 8; pointer-events: none;
-  min-width: calc(var(--cell) * .56); height: calc(var(--cell) * .56); padding: 0 2px;
-  border-radius: 999px; background: #0f131a; color: #fff;
-  font-size: calc(var(--cell) * .38); font-weight: 700; line-height: calc(var(--cell) * .56);
-  text-align: center; box-shadow: 0 1px 4px rgba(0, 0, 0, .5), 0 0 0 1.5px rgba(255, 255, 255, .85);
+  min-width: calc(var(--cell) * .58); height: calc(var(--cell) * .58); padding: 0 2px;
+  border-radius: 999px; background: #10151d; color: #fff;
+  font-size: calc(var(--cell) * .4); font-weight: 700; line-height: calc(var(--cell) * .58);
+  text-align: center; box-shadow: 0 1px 4px rgba(0, 0, 0, .45), 0 0 0 1.5px #fff;
 }
 
 /* dice */
+.dice-dock {
+  position: absolute; left: 8px; top: 8px; width: calc(var(--band) - 16px); height: calc(var(--band) - 16px); z-index: 12;
+  pointer-events: none; transition: transform .5s cubic-bezier(.22, .9, .28, 1);
+}
+.dpad {
+  position: absolute; width: calc(var(--band) - 16px); height: calc(var(--band) - 16px); border-radius: 17px; z-index: 2;
+  pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(0, 0, 0, .16));
+  box-shadow: inset 0 0 0 1px rgba(var(--pcr), .28), inset 0 1px 0 rgba(255, 255, 255, .05);
+  transition: background .35s ease, box-shadow .35s ease, opacity .35s ease;
+}
+.dpad.c0 { left: 8px; top: 8px; }
+.dpad.c1 { right: 8px; top: 8px; }
+.dpad.c2 { right: 8px; bottom: 8px; }
+.dpad.c3 { left: 8px; bottom: 8px; }
+.dpad.on {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(var(--pcr), .18), rgba(var(--pcr), .05));
+  box-shadow: inset 0 0 0 2px rgba(var(--pcr), .85), 0 0 26px -8px rgba(var(--pcr), 1);
+}
+.game.compact .dpad { display: none; }
+.game.compact .dice-dock { left: 2px; top: 2px; width: calc(var(--band) - 4px); height: calc(var(--band) - 4px); }
 .dice {
-  position: absolute; left: 0; top: 0; width: var(--dice); height: var(--dice);
-  border: 0; padding: 0; background: none; cursor: default; z-index: 12;
-  transition: transform .5s cubic-bezier(.22, 1.2, .36, 1);
-  perspective: 420px; -webkit-perspective: 420px;
+  position: absolute; left: 50%; top: 50%; width: var(--dice); height: var(--dice);
+  margin: 0; padding: 0; border: 0; background: none; cursor: default;
+  transform: translate(-50%, -50%);
+  perspective: 520px; -webkit-perspective: 520px;
+  pointer-events: auto; --half: calc(var(--dice) / 2);
 }
 .dice.can-roll { cursor: pointer; }
 .dice-shadow {
-  position: absolute; left: 8%; right: 8%; bottom: -6%; height: 16%; border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .55), transparent 72%);
-  transition: opacity .3s ease, transform .3s ease;
+  position: absolute; left: 2%; right: 2%; bottom: 0; height: 26%; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .4), rgba(0, 0, 0, 0) 72%);
 }
+.dice-scene {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: rotateX(-14deg) rotateY(17deg);
+}
+.dice-toss { position: absolute; inset: 0; transform-style: preserve-3d; }
 .dice-cube {
-  position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform;
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: rotateZ(0deg) rotateX(0deg) rotateY(0deg);
+}
+.dice.locked .dice-face::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: rgba(10, 14, 20, .16); pointer-events: none;
 }
 .dice-face {
-  position: absolute; inset: 0; border-radius: 22%;
-  background: linear-gradient(150deg, #ffffff, #e8e3d8);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14), inset 0 -3px 6px rgba(0, 0, 0, .16);
+  position: absolute; inset: 0; border-radius: 15%;
+  background: linear-gradient(150deg, #ffffff 0%, #f8f4ec 52%, #e7e0d2 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .10), inset 0 2px 3px rgba(255, 255, 255, .95), inset 0 -5px 9px rgba(0, 0, 0, .10);
   display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
-  padding: 14%; gap: 6%;
-  backface-visibility: hidden;
+  padding: 13%; gap: 7%;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
+.dice-face.f-top { filter: brightness(1.05); }
+.dice-face.f-right { filter: brightness(.94); }
+.dice-face.f-back { filter: brightness(.9); }
+.dice-face.f-left { filter: brightness(.86); }
+.dice-face.f-bottom { filter: brightness(.78); }
 .dice-face i { border-radius: 50%; background: transparent; }
-.dice-face i.on { background: radial-gradient(circle at 35% 30%, #4a5364, #171c25 75%); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .35); }
-.dice.locked .dice-face { background: linear-gradient(150deg, #2a3140, #1d232e); }
-.dice.locked .dice-face i.on { background: radial-gradient(circle at 35% 30%, #6a7488, #3a4252 75%); }
+.dice-face i.on {
+  background: radial-gradient(circle at 38% 30%, #39424f, #0b0f15 78%);
+  box-shadow: inset 0 -1px 1px rgba(255, 255, 255, .22), inset 0 2px 3px rgba(0, 0, 0, .55);
+}
 .dice-ring {
-  position: absolute; inset: -18%; border-radius: 50%; pointer-events: none;
+  position: absolute; inset: -10%; border-radius: 50%; pointer-events: none;
   border: 2px solid var(--pc, var(--accent)); opacity: 0;
 }
-.dice.can-roll .dice-ring { animation: dice-ring 1.6s ease-out infinite; }
+.dice.can-roll .dice-ring { animation: dice-ring 1.5s ease-out infinite; }
 @keyframes dice-ring {
-  0% { opacity: .85; transform: scale(.82); }
-  70% { opacity: 0; transform: scale(1.12); }
-  100% { opacity: 0; transform: scale(1.12); }
+  0% { opacity: .8; transform: scale(.8); }
+  70% { opacity: 0; transform: scale(1.16); }
+  100% { opacity: 0; transform: scale(1.16); }
 }
 .dice-val {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.4);
   font-size: calc(var(--dice) * .5); font-weight: 800; color: #fff; opacity: 0; pointer-events: none;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, .8);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .9);
 }
 .dice.burst .dice-val { animation: dice-val .6s ease-out; }
 @keyframes dice-val {
   0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
-  30% { opacity: 1; transform: translate(-50%, -80%) scale(1.15); }
-  100% { opacity: 0; transform: translate(-50%, -140%) scale(1); }
+  30% { opacity: 1; transform: translate(-50%, -84%) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, -150%) scale(1); }
 }
+
 
 /* dock */
 .dock { width: calc(var(--bs) + var(--pad) * 2); display: flex; flex-direction: column; gap: 8px; }
@@ -492,7 +546,6 @@ body.playing .topbar { display: none; }
 .p1 { --pc: var(--p1); --pcl: var(--p1l); --pcd: var(--p1d); --pcr: var(--p1r); }
 .p2 { --pc: var(--p2); --pcl: var(--p2l); --pcd: var(--p2d); --pcr: var(--p2r); }
 .p3 { --pc: var(--p3); --pcl: var(--p3l); --pcd: var(--p3d); --pcr: var(--p3r); }
-.dice-hop { position: absolute; inset: 0; }
 .hit-flash {
   position: absolute; width: calc(100% / 15); height: calc(100% / 15); border-radius: 50%;
   pointer-events: none; z-index: 7; box-shadow: 0 0 0 3px rgba(255, 255, 255, .9), 0 0 22px 6px rgba(239, 77, 92, .8);
@@ -514,7 +567,7 @@ body.playing .topbar { display: none; }
   0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
   100% { transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(.2); opacity: 0; }
 }
-.dice.wobble { animation: dice-wobble .5s ease-in-out; }
+.dice.wobble .dice-scene { animation: dice-wobble .5s ease-in-out; }
 @keyframes dice-wobble {
   0%, 100% { filter: none; }
   25% { filter: brightness(1.3); }
@@ -642,7 +695,19 @@ body.playing .topbar { display: none; }
       <span class="val" id="statusVal"></span>
     </div>
 
-    <div class="board-wrap">
+    <div class="board-wrap" id="boardWrap">
+      <i class="dpad c0 p0" data-seat="0"></i>
+      <i class="dpad c1 p1" data-seat="1"></i>
+      <i class="dpad c2 p2" data-seat="2"></i>
+      <i class="dpad c3 p3" data-seat="3"></i>
+      <div class="dice-dock" id="diceDock">
+        <button type="button" class="dice" id="dice" aria-label="Roll dice">
+          <span class="dice-shadow" id="diceShadow"></span>
+          <span class="dice-scene"><span class="dice-toss" id="diceToss"><span class="dice-cube" id="diceCube"></span></span></span>
+          <span class="dice-ring"></span>
+          <span class="dice-val" id="diceVal"></span>
+        </button>
+      </div>
       <div class="board-frame" id="boardFrame">
         <div class="board" id="board" aria-label="Ludo board">
           <div class="yards" id="yards"></div>
@@ -652,12 +717,6 @@ body.playing .topbar { display: none; }
           <div class="cells" id="cells"></div>
           <div class="tokens" id="tokens"></div>
         </div>
-        <button type="button" class="dice" id="dice" aria-label="Roll dice">
-          <span class="dice-shadow"></span>
-          <span class="dice-cube" id="diceCube"></span>
-          <span class="dice-ring" id="diceRing"></span>
-          <span class="dice-val" id="diceVal"></span>
-        </button>
       </div>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
@@ -877,7 +936,7 @@ body.playing .topbar { display: none; }
     var args = Array.prototype.slice.call(arguments, 1);
     return String(s == null ? key : s).replace(/\{(\d)\}/g, function (m, i) { return args[+i]; });
   }
-  function colorName(c) { return t(['red', 'green', 'yellow', 'blue'][c]); }
+  function colorName(c) { return t(['blue', 'yellow', 'green', 'red'][c]); }
 
   /* ---------------- state ---------------- */
   var S = {
@@ -1127,8 +1186,12 @@ body.playing .topbar { display: none; }
   var yardsEl = document.getElementById('yards');
   var cellsEl = document.getElementById('cells');
   var tokensEl = document.getElementById('tokens');
+  var boardWrap = document.getElementById('boardWrap');
+  var diceDock = document.getElementById('diceDock');
   var diceEl = document.getElementById('dice');
   var diceCube = document.getElementById('diceCube');
+  var diceToss = document.getElementById('diceToss');
+  var diceShadow = document.getElementById('diceShadow');
   var diceVal = document.getElementById('diceVal');
   var podsEl = document.getElementById('pods');
   var turnNote = document.getElementById('turnNote');
@@ -1218,6 +1281,9 @@ body.playing .topbar { display: none; }
       });
       var f = cellAt(pl.fin[0], pl.fin[1]);
       if (f) f.classList.add('fin', 'p' + idx);
+      var gate = TRACK[(pl.start + 51) % 52];
+      var g = cellAt(gate[0], gate[1]);
+      if (g) g.classList.add('entry', 'd' + idx, 'p' + idx);
     });
   }
 
@@ -1241,37 +1307,36 @@ body.playing .topbar { display: none; }
     }
   }
 
-  var PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
-  var FACE_CSS = {
-    1: 'translateZ(var(--half))',
-    6: 'rotateY(180deg) translateZ(var(--half))',
-    3: 'rotateY(90deg) translateZ(var(--half))',
-    4: 'rotateY(-90deg) translateZ(var(--half))',
-    2: 'rotateX(90deg) translateZ(var(--half))',
-    5: 'rotateX(-90deg) translateZ(var(--half))'
-  };
-  var FACE_SHOW = { 1: [0, 0], 2: [-90, 0], 3: [0, -90], 4: [0, 90], 5: [90, 0], 6: [0, 180] };
-  var diceAcc = { x: 0, y: 0 };
+var PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+  var DICE_FACES = [
+    { v: 1, cls: 'f-front', t: 'translateZ(var(--half))' },
+    { v: 6, cls: 'f-back', t: 'rotateY(180deg) translateZ(var(--half))' },
+    { v: 3, cls: 'f-right', t: 'rotateY(90deg) translateZ(var(--half))' },
+    { v: 4, cls: 'f-left', t: 'rotateY(-90deg) translateZ(var(--half))' },
+    { v: 2, cls: 'f-top', t: 'rotateX(90deg) translateZ(var(--half))' },
+    { v: 5, cls: 'f-bottom', t: 'rotateX(-90deg) translateZ(var(--half))' }
+  ];
+  /* rotation that brings each face to the front */
+  var DICE_BASE = { 1: [0, 0], 6: [0, 180], 3: [0, -90], 4: [0, 90], 2: [-90, 0], 5: [90, 0] };
+  var diceRot = { x: 0, y: 0, z: 0 };
 
   function buildDice() {
     diceCube.innerHTML = '';
-    var hop = document.createElement('span');
-    hop.className = 'dice-hop';
-    [1, 2, 3, 4, 5, 6].forEach(function (v) {
-      var f = document.createElement('span');
-      f.className = 'dice-face';
-      f.style.transform = FACE_CSS[v];
+    DICE_FACES.forEach(function (f) {
+      var face = document.createElement('span');
+      face.className = 'dice-face ' + f.cls;
+      face.style.transform = f.t;
       for (var k = 0; k < 9; k++) {
         var pip = document.createElement('i');
-        if (PIPS[v].indexOf(k) >= 0) pip.className = 'on';
-        f.appendChild(pip);
+        if (PIPS[f.v].indexOf(k) >= 0) pip.className = 'on';
+        face.appendChild(pip);
       }
-      hop.appendChild(f);
+      diceCube.appendChild(face);
     });
-    diceCube.appendChild(hop);
-    diceCube.style.transform = 'rotateX(0deg) rotateY(0deg)';
-    diceAcc = { x: 0, y: 0 };
+    diceCube.style.transform = 'rotateZ(0deg) rotateX(0deg) rotateY(0deg)';
+    diceRot = { x: 0, y: 0, z: 0 };
   }
+
 
   /* ---------------- rendering ---------------- */
   var STACK_OFF = {
@@ -1337,13 +1402,15 @@ body.playing .topbar { display: none; }
     });
   }
 
-  function renderDice(v) {
+function renderDice(v) {
     var canRoll = !!G && G.phase === 'roll' && G.winner == null && iCanRoll() && !anim;
     diceEl.classList.toggle('can-roll', canRoll);
     diceEl.classList.toggle('locked', !canRoll);
     diceEl.disabled = !canRoll;
+    diceDock.classList.toggle('active', !!G && G.winner == null);
     diceEl.setAttribute('aria-label', v ? 'Dice ' + v : 'Roll dice');
   }
+
 
   function podLabel(c) {
     if ((G.mode === 'cpu' || G.mode === 'online') && c === myColor()) return t('you');
@@ -1443,17 +1510,22 @@ body.playing .topbar { display: none; }
   }
 
   function positionDice() {
-    if (!G || !boardFrame) return;
-    var fr = boardFrame.getBoundingClientRect();
-    if (!fr.width) return;
-    var d = diceEl.offsetWidth || 44;
+    if (!G || !boardWrap) return;
+    var wr = boardWrap.getBoundingClientRect();
+    if (!wr.width) return;
+    var d = diceDock.offsetWidth || 0;
     var c = currentColor();
     if (c == null) c = 0;
-    var x = (c === 1 || c === 2) ? fr.width - d - 2 : 2;
-    var y = (c === 2 || c === 3) ? fr.height - d - 2 : 2;
-    diceEl.style.setProperty('--pc', 'var(--p' + c + ')');
-    diceEl.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    var m = boardWrap && boardWrap.parentNode && document.getElementById('game').classList.contains('compact') ? 2 : 8;
+    var x = (c === 1 || c === 2) ? wr.width - d - m : m;
+    var y = (c === 2 || c === 3) ? wr.height - d - m : m;
+    diceDock.style.setProperty('--pc', 'var(--p' + c + ')');
+    diceDock.style.setProperty('--pcr', 'var(--p' + c + 'r)');
+    diceDock.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    var pads = boardWrap.querySelectorAll('.dpad');
+    for (var i = 0; i < pads.length; i++) pads[i].classList.toggle('on', +pads[i].getAttribute('data-seat') === c);
   }
+
 
   /* ---------------- sizing ---------------- */
   function sizeBoard() {
@@ -1461,19 +1533,24 @@ body.playing .topbar { display: none; }
     var vh = window.innerHeight;
     var wide = vw >= 980 || (vw > vh * 1.15 && vw >= 640);
     var compact = vh < 620;
-    var d = Math.max(38, Math.min(60, Math.round(Math.min(vw, vh) * 0.105)));
-    var pad = Math.round(d / 2 + 5);
+    var pad = 8;
+    var chrome = wide ? (compact ? 130 : 224) : (compact ? 104 : 172);
+    var band = compact ? 46 : 70;
+    var bs = wide
+      ? Math.min(vh - chrome - 2 * band, vw - 430, 700)
+      : Math.min(vw - 12 - 2 * pad, vh - chrome - 2 * band);
+    bs = Math.max(180, Math.floor(bs));
+    band = compact ? Math.round(Math.min(bs * 0.13, 60)) : Math.round(bs * 0.21);
+    bs = wide
+      ? Math.min(vh - chrome - 2 * band, vw - 430, 700)
+      : Math.min(vw - 12 - 2 * pad, vh - chrome - 2 * band);
+    bs = Math.max(180, Math.floor(bs));
+    band = compact ? Math.round(Math.min(bs * 0.13, 60)) : Math.round(bs * 0.21);
+    var d = Math.max(38, Math.min(56, band - 26));
     var root = document.documentElement.style;
     root.setProperty('--dice', d + 'px');
+    root.setProperty('--band', band + 'px');
     root.setProperty('--pad', pad + 'px');
-    var bs;
-    if (wide) {
-      var chromeH = compact ? 128 : 226;
-      bs = Math.min(vh - chromeH - 2 * pad, vw - 400, 720);
-    } else {
-      bs = Math.min(vw - 16 - 2 * pad, vh - 262);
-    }
-    bs = Math.max(190, Math.floor(bs));
     root.setProperty('--bs', bs + 'px');
     gameEl.classList.toggle('wide', wide);
     gameEl.classList.toggle('compact', compact);
@@ -1561,36 +1638,49 @@ body.playing .topbar { display: none; }
     later(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 640);
   }
 
-  async function animateDice(v) {
-    var target = FACE_SHOW[v] || [0, 0];
-    var tx = target[0], ty = target[1];
-    var nx = tx + 360 * Math.ceil((diceAcc.x + 540 - tx) / 360);
-    var ny = ty + 360 * Math.ceil((diceAcc.y + 720 - ty) / 360);
-    var from = 'rotateX(' + diceAcc.x + 'deg) rotateY(' + diceAcc.y + 'deg)';
-    var to = 'rotateX(' + nx + 'deg) rotateY(' + ny + 'deg)';
-    diceAcc = { x: nx, y: ny };
+async function animateDice(v) {
+    var base = DICE_BASE[v] || [0, 0];
+    var tx = base[0] + 360 * (2 + Math.floor(Math.random() * 2));
+    var ty = base[1] + 360 * (2 + Math.floor(Math.random() * 2));
+    var tz = 90 * Math.floor(Math.random() * 4) + 360 * (1 + Math.floor(Math.random() * 2));
+    var from = 'rotateZ(' + diceRot.z + 'deg) rotateX(' + diceRot.x + 'deg) rotateY(' + diceRot.y + 'deg)';
+    var to = 'rotateZ(' + tz + 'deg) rotateX(' + tx + 'deg) rotateY(' + ty + 'deg)';
+    diceRot = { x: tx, y: ty, z: tz };
     diceEl.classList.remove('burst');
     void diceEl.offsetWidth;
-    for (var k = 0; k < 7; k++) {
-      later(function () { sound('tick'); }, k * 90);
+    var dur = 840;
+    for (var k = 0; k < 8; k++) {
+      later(function () { sound('tick'); }, 40 + k * 92);
     }
-    var hop = diceCube.firstChild;
-    await Promise.all([
-      sleepAnim(diceCube, [{ transform: from }, { transform: to }], { duration: 700, easing: 'cubic-bezier(.16,.72,.24,1)' }),
-      hop && hop.animate ? sleepAnim(hop, [
-        { transform: 'translateY(0) scale(1)' },
-        { transform: 'translateY(-16%) scale(1.06)', offset: 0.35 },
-        { transform: 'translateY(0) scale(.96)', offset: 0.72 },
-        { transform: 'translateY(-5%) scale(1.02)', offset: 0.86 },
-        { transform: 'translateY(0) scale(1)' }
-      ], { duration: 700, easing: 'cubic-bezier(.3,.7,.4,1)' }) : Promise.resolve()
-    ]);
+    var jobs = [
+      sleepAnim(diceCube, [{ transform: from }, { transform: to }], { duration: dur, easing: 'cubic-bezier(.18,.62,.22,1)' })
+    ];
+    if (diceToss && diceToss.animate) {
+      jobs.push(sleepAnim(diceToss, [
+        { transform: 'translateY(0) scale(1)', offset: 0 },
+        { transform: 'translateY(-34%) scale(1.05)', offset: 0.26 },
+        { transform: 'translateY(2%) scale(.97)', offset: 0.6 },
+        { transform: 'translateY(-12%) scale(1.02)', offset: 0.76 },
+        { transform: 'translateY(0) scale(1)', offset: 1 }
+      ], { duration: dur, easing: 'cubic-bezier(.34,.62,.4,1)' }));
+    }
+    if (diceShadow && diceShadow.animate) {
+      jobs.push(sleepAnim(diceShadow, [
+        { transform: 'scale(1)', opacity: 0.55, offset: 0 },
+        { transform: 'scale(0.5)', opacity: 0.16, offset: 0.26 },
+        { transform: 'scale(1.06)', opacity: 0.6, offset: 0.6 },
+        { transform: 'scale(1)', opacity: 0.55, offset: 1 }
+      ], { duration: dur, easing: 'ease-out' }));
+    }
+    await Promise.all(jobs);
     diceCube.style.transform = to;
+    if (diceToss) diceToss.style.transform = '';
     sound('roll');
     diceVal.textContent = String(v);
     diceEl.classList.add('burst');
     later(function () { diceEl.classList.remove('burst'); }, 640);
   }
+
 
   async function animateMove(ev) {
     var el = tokenEls[ev.c][ev.i];
